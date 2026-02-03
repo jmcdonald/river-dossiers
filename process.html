@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RIVER 2.0 | CLASSIFIED OPERATIONS MANUAL</title>
+    <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --paper-bg: #f4e4bc;
+            --paper-dark: #e8d5a3;
+            --ink-black: #1a1a1a;
+            --ink-red: #8b0000;
+            --ink-blue: #00008b;
+            --stamp-red: #c41e3a;
+            --folder-tan: #c4a35a;
+            --folder-brown: #8b7355;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier Prime', 'Courier New', monospace;
+            background: #2a2a2a;
+            color: var(--ink-black);
+            line-height: 1.5;
+        }
+
+        .warning-stripe {
+            background: repeating-linear-gradient(
+                45deg,
+                var(--stamp-red),
+                var(--stamp-red) 20px,
+                var(--ink-black) 20px,
+                var(--ink-black) 40px
+            );
+            height: 10px;
+        }
+
+        .classified-header {
+            background: var(--ink-black);
+            color: #fff;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .header-stamp {
+            position: absolute;
+            top: 1rem;
+            right: 2rem;
+            border: 3px solid var(--stamp-red);
+            color: var(--stamp-red);
+            padding: 0.5rem 1rem;
+            font-family: 'Special Elite', monospace;
+            font-size: 1rem;
+            transform: rotate(-5deg);
+            letter-spacing: 3px;
+        }
+
+        .classified-header h1 {
+            font-family: 'Special Elite', monospace;
+            font-size: 3rem;
+            letter-spacing: 10px;
+            margin-bottom: 0.5rem;
+        }
+
+        .classified-header .subtitle {
+            font-size: 1rem;
+            letter-spacing: 5px;
+            color: #888;
+            text-transform: uppercase;
+        }
+
+        .document-container {
+            max-width: 900px;
+            margin: 2rem auto;
+            background: var(--paper-bg);
+            box-shadow: 10px 10px 30px rgba(0,0,0,0.5);
+            position: relative;
+        }
+
+        .document-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.08'/%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+
+        .document-body {
+            padding: 3rem;
+            position: relative;
+        }
+
+        .document-header {
+            text-align: center;
+            padding-bottom: 2rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid var(--ink-black);
+        }
+
+        .document-header .doc-title {
+            font-family: 'Special Elite', monospace;
+            font-size: 1.8rem;
+            letter-spacing: 5px;
+            color: var(--ink-red);
+            margin-bottom: 1rem;
+        }
+
+        .document-header .doc-meta {
+            font-size: 0.85rem;
+            color: #555;
+        }
+
+        .document-header .doc-meta span {
+            margin: 0 1rem;
+        }
+
+        .section {
+            margin-bottom: 2.5rem;
+        }
+
+        .section-header {
+            font-family: 'Special Elite', monospace;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--ink-blue);
+            border-bottom: 2px solid var(--ink-blue);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-number {
+            background: var(--ink-blue);
+            color: var(--paper-bg);
+            width: 30px;
+            height: 30px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .section p {
+            text-align: justify;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .vision-list {
+            list-style: none;
+            padding: 0;
+            margin: 1rem 0;
+        }
+
+        .vision-list li {
+            padding: 0.5rem 0 0.5rem 2rem;
+            position: relative;
+            font-size: 0.9rem;
+        }
+
+        .vision-list li::before {
+            content: '▸';
+            position: absolute;
+            left: 0.5rem;
+            color: var(--ink-red);
+            font-weight: bold;
+        }
+
+        .vision-list li strong {
+            color: var(--ink-blue);
+        }
+
+        /* BIA Table */
+        .bia-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            font-size: 0.85rem;
+        }
+
+        .bia-table th,
+        .bia-table td {
+            border: 1px solid var(--ink-black);
+            padding: 0.6rem;
+            text-align: left;
+        }
+
+        .bia-table th {
+            background: var(--folder-tan);
+            font-family: 'Special Elite', monospace;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.8rem;
+        }
+
+        .bia-table tr:nth-child(even) {
+            background: rgba(0,0,0,0.03);
+        }
+
+        .weight-indicator {
+            display: inline-block;
+            background: var(--ink-red);
+            color: white;
+            padding: 0.1rem 0.4rem;
+            font-size: 0.75rem;
+            font-family: 'Special Elite', monospace;
+        }
+
+        /* Rigor Levels */
+        .rigor-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .rigor-card {
+            text-align: center;
+            padding: 1rem 0.5rem;
+            border: 2px solid var(--ink-black);
+            background: rgba(255,255,255,0.5);
+        }
+
+        .rigor-card .level {
+            font-family: 'Special Elite', monospace;
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .rigor-card.r1 .level { color: #2d5016; }
+        .rigor-card.r2 .level { color: #3d6b1e; }
+        .rigor-card.r3 .level { color: #cc8800; }
+        .rigor-card.r4 .level { color: #8b4513; }
+        .rigor-card.r5 .level { color: var(--stamp-red); }
+
+        .rigor-card .stream {
+            font-size: 0.75rem;
+            font-weight: bold;
+            margin-top: 0.3rem;
+        }
+
+        .rigor-card .time {
+            font-size: 0.7rem;
+            color: #666;
+        }
+
+        /* Flow Diagram Box */
+        .flow-box {
+            background: rgba(0,0,0,0.03);
+            border: 2px solid var(--ink-black);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            font-family: 'Courier Prime', monospace;
+            font-size: 0.8rem;
+            overflow-x: auto;
+        }
+
+        .flow-box pre {
+            margin: 0;
+            white-space: pre;
+            line-height: 1.3;
+        }
+
+        /* Comparison Section */
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .comparison-box {
+            border: 2px solid;
+            padding: 1.5rem;
+        }
+
+        .comparison-box.mesh {
+            border-color: #2d5016;
+        }
+
+        .comparison-box.swarm {
+            border-color: #cc5500;
+        }
+
+        .comparison-box h4 {
+            font-family: 'Special Elite', monospace;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .comparison-box.mesh h4 { color: #2d5016; border-bottom: 2px solid #2d5016; padding-bottom: 0.5rem; }
+        .comparison-box.swarm h4 { color: #cc5500; border-bottom: 2px solid #cc5500; padding-bottom: 0.5rem; }
+
+        .comparison-box ul {
+            list-style: none;
+            padding: 0;
+            font-size: 0.85rem;
+        }
+
+        .comparison-box li {
+            padding: 0.3rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .comparison-box li::before {
+            content: '•';
+            position: absolute;
+            left: 0.5rem;
+        }
+
+        /* ROMA Flow */
+        .roma-flow {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 1.5rem 0;
+            padding: 1rem;
+            background: rgba(0,0,0,0.03);
+            border: 1px solid var(--ink-black);
+        }
+
+        .roma-step {
+            text-align: center;
+            flex: 1;
+            padding: 0.5rem;
+        }
+
+        .roma-step .name {
+            font-family: 'Special Elite', monospace;
+            font-size: 0.9rem;
+            color: var(--ink-red);
+            font-weight: bold;
+        }
+
+        .roma-step .desc {
+            font-size: 0.7rem;
+            color: #666;
+        }
+
+        .roma-arrow {
+            font-size: 1.5rem;
+            color: var(--ink-blue);
+        }
+
+        /* Timeline */
+        .timeline {
+            margin: 1.5rem 0;
+            padding-left: 2rem;
+            border-left: 3px solid var(--ink-blue);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding: 1rem 0 1rem 1.5rem;
+            border-bottom: 1px dashed #999;
+        }
+
+        .timeline-item:last-child {
+            border-bottom: none;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2rem;
+            top: 1.2rem;
+            width: 12px;
+            height: 12px;
+            background: var(--ink-blue);
+            border-radius: 50%;
+            margin-left: -6px;
+        }
+
+        .timeline-item .week {
+            font-family: 'Special Elite', monospace;
+            color: var(--ink-red);
+            font-size: 0.85rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .timeline-item h4 {
+            font-size: 0.95rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .timeline-item p {
+            font-size: 0.85rem;
+            color: #555;
+            margin: 0;
+        }
+
+        /* Metrics */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .metric-box {
+            text-align: center;
+            padding: 1rem;
+            border: 2px solid var(--ink-black);
+            background: rgba(255,255,255,0.5);
+        }
+
+        .metric-box .value {
+            font-family: 'Special Elite', monospace;
+            font-size: 1.8rem;
+            color: var(--ink-red);
+        }
+
+        .metric-box .label {
+            font-size: 0.75rem;
+            color: #555;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Alert Box */
+        .alert-box {
+            background: rgba(139, 0, 0, 0.1);
+            border: 2px solid var(--ink-red);
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+        }
+
+        .alert-box h5 {
+            font-family: 'Special Elite', monospace;
+            color: var(--ink-red);
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+        }
+
+        .alert-box ul {
+            list-style: none;
+            padding: 0;
+            font-size: 0.85rem;
+        }
+
+        .alert-box li {
+            padding: 0.2rem 0;
+        }
+
+        /* Footer */
+        .document-footer {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 2px solid var(--ink-black);
+        }
+
+        .seal {
+            display: inline-block;
+            border: 3px double var(--ink-black);
+            padding: 1rem 2rem;
+            font-family: 'Special Elite', monospace;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+        }
+
+        .doc-number {
+            margin-top: 1rem;
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        .page-stamp {
+            position: absolute;
+            bottom: 2rem;
+            right: 2rem;
+            font-family: 'Special Elite', monospace;
+            font-size: 2rem;
+            color: rgba(0, 100, 0, 0.3);
+            transform: rotate(-15deg);
+            border: 4px solid rgba(0, 100, 0, 0.3);
+            padding: 0.5rem 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .rigor-grid { grid-template-columns: repeat(3, 1fr); }
+            .comparison-grid { grid-template-columns: 1fr; }
+            .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+            .roma-flow { flex-direction: column; }
+            .roma-arrow { transform: rotate(90deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="warning-stripe"></div>
+    <div class="classified-header">
+        <div class="header-stamp">TOP SECRET</div>
+        <h1>RIVER 2.0</h1>
+        <div class="subtitle">Unified Dynamic Process • Operations Manual</div>
+    </div>
+    <div class="warning-stripe"></div>
+
+    <div class="document-container">
+        <div class="document-body">
+            <div class="document-header">
+                <div class="doc-title">UNIFIED INTAKE-TO-DELIVERY PROTOCOL</div>
+                <div class="doc-meta">
+                    <span>DOC ID: RVR-2.0-SPEC</span>
+                    <span>DATE: 02 FEB 2026</span>
+                    <span>STATUS: DRAFT</span>
+                </div>
+            </div>
+
+            <!-- Section 1: Vision -->
+            <div class="section">
+                <div class="section-header">
+                    <span class="section-number">1</span>
+                    Strategic Vision
+                </div>
+                <p>RIVER 2.0 establishes a unified intake-to-delivery process capable of scaling from rapid tactical fixes to extended overnight operations. The protocol integrates Socratic intelligence gathering, Business Impact Analysis scoring, and ROMA decomposition patterns.</p>
+
+                <ul class="vision-list">
+                    <li><strong>Socratic Dialogue</strong> — Clarify requirements via Neo4j-backed interrogation before resource commitment</li>
+                    <li><strong>BIA Scoring</strong> — Six HITRUST/HIPAA-aligned dimensions determine rigor level automatically</li>
+                    <li><strong>Smart Routing</strong> — Composite score maps to stream: Quick Fix → Standard → Enterprise → Overnight</li>
+                    <li><strong>Hautespec Integration</strong> — Specify → Plan → Tasks → Issues pipeline for Enterprise+ operations</li>
+                    <li><strong>Mesh Gates</strong> — Trusted internal operatives with full L2/L3 access and write permissions</li>
+                    <li><strong>Swarm Gates</strong> — External workers via isolated two-agent model with artifact quarantine</li>
+                    <li><strong>ROMA Decomposition</strong> — Atomizer → Planner → Executor → Aggregator → Verifier pattern</li>
+                </ul>
+            </div>
+
+            <!-- Section 2: BIA Scoring -->
+            <div class="section">
+                <div class="section-header">
+                    <span class="section-number">2</span>
+                    Business Impact Analysis Protocol
+                </div>
+                <p>All operations are scored across six dimensions aligned with HITRUST and HIPAA frameworks. Weighted composite scores automatically determine required rigor level and compliance gates.</p>
+
+                <table class="bia-table">
+                    <thead>
+                        <tr>
+                            <th>Dimension</th>
+                            <th>Range</th>
+                            <th>Weight</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>PHI Exposure</td>
+                            <td>0-4</td>
+                            <td><span class="weight-indicator">×3</span></td>
+                            <td>Protected Health Information risk level</td>
+                        </tr>
+                        <tr>
+                            <td>External Integration</td>
+                            <td>0-3</td>
+                            <td><span class="weight-indicator">×2</span></td>
+                            <td>Third-party/vendor touchpoints</td>
+                        </tr>
+                        <tr>
+                            <td>Availability Impact</td>
+                            <td>0-4</td>
+                            <td><span class="weight-indicator">×2</span></td>
+                            <td>RTO/RPO criticality assessment</td>
+                        </tr>
+                        <tr>
+                            <td>Cost</td>
+                            <td>0-4</td>
+                            <td><span class="weight-indicator">×1</span></td>
+                            <td>Budget threshold ($5k → $500k+)</td>
+                        </tr>
+                        <tr>
+                            <td>User Population</td>
+                            <td>0-3</td>
+                            <td><span class="weight-indicator">×1</span></td>
+                            <td>Internal IT → External patients</td>
+                        </tr>
+                        <tr>
+                            <td>Strategic Value</td>
+                            <td>0-3</td>
+                            <td><span class="weight-indicator">×1</span></td>
+                            <td>Operational → Board-level visibility</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="alert-box">
+                    <h5>Auto-Elevation Triggers</h5>
+                    <ul>
+                        <li>▸ PHI Exposure ≥ 3 → Automatic elevation to Rigor Level 4 minimum</li>
+                        <li>▸ External Integration ≥ 2 → Automatic elevation to Rigor Level 4 minimum</li>
+                        <li>▸ PHI ≥ 4 AND Availability ≥ 4 → Automatic elevation to Rigor Level 5</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Section 3: Rigor Levels -->
+            <div class="section">
+                <div class="section-header">
+                    <span class="section-number">3</span>
+                    Rigor Classification Matrix
+                </div>
+                <p>Composite BIA scores map directly to operational rigor levels, each with prescribed methodology and time constraints.</p>
+
+                <div class="rigor-grid">
+                    <div class="rigor-card r1">
+                        <div class="level">1</div>
+                        <div class="stream">QUICK FIX</div>
+                        <div class="time">&lt;10 min</div>
+                    </div>
+                    <div class="rigor-card r2">
+                        <div class="level">2</div>
+                        <div class="stream">STANDARD</div>
+                        <div class="time">&lt;30 min</div>
+                    </div>
+                    <div class="rigor-card r3">
+                        <div class="level">3</div>
+                        <div class="stream">ENTERPRISE</div>
+                        <div class="time">&lt;4 hours</div>
+                    </div>
+                    <div class="rigor-card r4">
+                        <div class="level">4</div>
+                        <div class="stream">ENTERPRISE+</div>
+                        <div class="time">&lt;4 hours</div>
+                    </div>
+                    <div class="rigor-card r5">
+                        <div class="level">5</div>
+                        <div class="stream">OVERNIGHT</div>
+                        <div class="time">4-12 hours</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 4: Mesh vs Swarm -->
+            <div class="section">
+                <div class="section-header">
+                    <span class="section-number">4</span>
+                    Execution Protocols: Mesh vs Swarm
+                </div>
+                <p>Operations are executed via two distinct protocols based on operative clearance and trust level.</p>
+
+                <div class="comparison-grid">
+                    <div class="comparison-box mesh">
+                        <h4>Mesh Protocol</h4>
+                        <p style="font-size: 0.8rem; color: #555; margin-bottom: 0.8rem;">Internal Trusted Operatives (Rigor 3-4)</p>
+                        <ul>
+                            <li>Full L2/L3 memory access (Neo4j, Obsidian)</li>
+                            <li>Direct tool access (beads, JIRA, GitHub)</li>
+                            <li>Code write permissions granted</li>
+                            <li>RIVER loop execution (R→I→V→R)</li>
+                            <li>Progress via beads status updates</li>
+                        </ul>
+                    </div>
+                    <div class="comparison-box swarm">
+                        <h4>Swarm Protocol</h4>
+                        <p style="font-size: 0.8rem; color: #555; margin-bottom: 0.8rem;">External Workers (Rigor 5 via Matt's Code)</p>
+                        <ul>
+                            <li>Isolated context (no L2/L3 access)</li>
+                            <li>Read-only codebase access</li>
+                            <li>Output artifacts only (patches, reports)</li>
+                            <li>Two-agent model (Initializer + Coding)</li>
+                            <li>Progress via claude-progress.txt polling</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 5: ROMA -->
+            <div class="section">
+                <div class="section-header">
+                    <span class="section-number">5</span>
+                    ROMA Decomposition Pattern
+                </div>
+                <p>Complex operations are decomposed recursively using the five-component ROMA architecture.</p>
+
+                <div class="roma-flow">
+                    <div class="roma-step">
+                        <div class="name">ATOMIZER</div>
+                        <div class="desc">Decompose to MECE</div>
+                    </div>
+                    <span class="roma-arrow">→</span>
+                    <div class="roma-step">
+                        <div class="name">PLANNER</div>
+                        <div class="desc">Sequence + deps</div>
+                    </div>
+                    <span class="roma-arrow">→</span>
+                    <div class="roma-step">
+                        <div class="name">EXECUTOR</div>
+                        <div class="desc">Parallel workers</div>
+                    </div>
+                    <span class="roma-arrow">→</span>
+                    <div class="roma-step">
+                        <div class="name">AGGREGATOR</div>
+                        <div class="desc">Combine results</div>
+                    </div>
+                    <span class="roma-arrow">→</span>
+                    <div class="roma-step">
+                        <div class="name">VERIFIER</div>
+                        <div class="desc">SSDLC gates</div>
+                    </div>
+                </div>
+
+                <p><strong>MECE Task Types:</strong> BUILD (create new) • MODIFY (change existing) • DELETE (remove) • TEST (verify) • REVIEW (human checkpoint)</p>
+            </div>
+
+            <!-- Section 6: Implementation Timeline -->
+            <div class="section">
+                <div class="section-header">
+                    <span class="section-number">6</span>
+                    Implementation Timeline
+                </div>
+
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="week">WEEK 1</div>
+                        <h4>BIA → Stream Router</h4>
+                        <p>Update work-stream-router to call hautespec_bia, map composite score to stream</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="week">WEEK 2</div>
+                        <h4>Socratic Integration</h4>
+                        <p>Produce intake.yaml, chain: socratic → specify → bia → plan</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="week">WEEK 3</div>
+                        <h4>Mesh Execution</h4>
+                        <p>Read tasks.md from hautespec, execute RIVER loops per task</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="week">WEEK 4</div>
+                        <h4>Swarm Integration</h4>
+                        <p>Implement two-agent model, claude-progress.txt protocol</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="week">WEEK 5</div>
+                        <h4>Overnight Mode</h4>
+                        <p>ROMA decomposition for large scope, parallel mesh + swarm execution</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 7: Success Criteria -->
+            <div class="section">
+                <div class="section-header">
+                    <span class="section-number">7</span>
+                    Success Criteria
+                </div>
+
+                <div class="metrics-grid">
+                    <div class="metric-box">
+                        <div class="value">&lt;15m</div>
+                        <div class="label">Intake → Spec (R1-2)</div>
+                    </div>
+                    <div class="metric-box">
+                        <div class="value">90%</div>
+                        <div class="label">BIA Accuracy</div>
+                    </div>
+                    <div class="metric-box">
+                        <div class="value">100%</div>
+                        <div class="label">MECE Decomposition</div>
+                    </div>
+                    <div class="metric-box">
+                        <div class="value">70%</div>
+                        <div class="label">Gate Automation</div>
+                    </div>
+                    <div class="metric-box">
+                        <div class="value">80%</div>
+                        <div class="label">Overnight Success</div>
+                    </div>
+                    <div class="metric-box">
+                        <div class="value">100%</div>
+                        <div class="label">Knowledge Capture</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="document-footer">
+                <div class="seal">
+                    GOVERNMENT COMMUNICATIONS HEADQUARTERS<br>
+                    RIVER OPERATIONS DIVISION
+                </div>
+                <div class="doc-number">
+                    Document Classification: TOP SECRET • Distribution: NEED TO KNOW<br>
+                    File Reference: AGI-7y9/RIVER-2.0 • Retention: PERMANENT
+                </div>
+            </div>
+
+            <div class="page-stamp">APPROVED</div>
+        </div>
+    </div>
+
+    <div class="warning-stripe"></div>
+</body>
+</html>
